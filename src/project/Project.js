@@ -13,11 +13,15 @@ import RunFeatures from "./RunFeatures.js";
 // These should match the accelerators in app/menu.js.
 const projectorAccelerators = [
   "CmdOrCtrl+L",
-  "CmdOrCtrl+Left",
-  "CmdOrCtrl+Right",
+  "Shift+CmdOrCtrl+H",
   "CmdOrCtrl+[",
   "CmdOrCtrl+]",
-  "Shift+CmdOrCtrl+H",
+
+  // We don't include these because they it's more important that they work in
+  // Monaco, and user can use the `[` and `]` keys for navigation.
+
+  // "CmdOrCtrl+Left",
+  // "CmdOrCtrl+Right",
 ];
 
 /**
