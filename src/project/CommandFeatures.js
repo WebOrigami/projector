@@ -1,4 +1,5 @@
 import { spawn } from "child_process";
+import { dialog } from "electron";
 
 // const evaluatorPath = new URL("evaluateExpression.js", import.meta.url)
 //   .pathname;
@@ -30,6 +31,8 @@ export default function CommandFeatures(Base) {
         return;
       }
 
+      let operationOutput = null;
+
       const expression = `projector.config.ori/commands[${index}].click()`;
       const promise = new Promise((resolve, reject) => {
         const child = spawn(process.execPath, [oriPath, expression], {
@@ -42,7 +45,8 @@ export default function CommandFeatures(Base) {
         });
 
         child.stdout.on("data", (data) => {
-          console.log(data.toString());
+          operationOutput ??= "";
+          operationOutput += data.toString();
         });
 
         child.stderr.on("data", (data) => {
@@ -64,6 +68,14 @@ export default function CommandFeatures(Base) {
         await this.setState({
           operationInProgress: false,
         });
+
+        if (operationOutput) {
+          await dialog.showMessageBox(this._window, {
+            buttons: ["OK"],
+            detail: operationOutput,
+            message: command.label,
+          });
+        }
       }
     }
   };
