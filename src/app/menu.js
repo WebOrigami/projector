@@ -249,7 +249,7 @@ export function createMenuTemplate(state, isFileOpen) {
 // menu template in which selecting the nth command will call
 // project.runCommand(n).
 function createCommandsMenu(project) {
-  const commands = project.config?.projectorCommands;
+  const commands = project.config?.commands;
   if (!Array.isArray(commands)) {
     return null;
   }

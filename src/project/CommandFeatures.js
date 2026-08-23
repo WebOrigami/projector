@@ -24,13 +24,13 @@ export default function CommandFeatures(Base) {
         operationInProgress: true,
       });
 
-      const command = this.config?.projectorCommands?.[index];
+      const command = this.config?.commands?.[index];
       if (!command) {
         console.warn(`No command found at index ${index}`);
         return;
       }
 
-      const expression = `config.ori/projectorCommands[${index}].click()`;
+      const expression = `projector.config.ori/commands[${index}].click()`;
       const promise = new Promise((resolve, reject) => {
         const child = spawn(process.execPath, [oriPath, expression], {
           cwd: this._rootPath,

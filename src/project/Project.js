@@ -80,10 +80,10 @@ export default class Project extends CommandFeatures(
   }
 
   async loadConfig() {
-    const configFile = await this._root.get("config.ori");
+    const configFile = await this._root.get("projector.config.ori");
     this._config = isUnpackable(configFile) ? await configFile.unpack() : null;
 
-    const commands = this._config?.projectorCommands || [];
+    const commands = this._config?.commands || [];
     const projectAccelerators = commands
       .filter((command) => command.accelerator)
       .map((command) => command.accelerator);
@@ -181,8 +181,8 @@ export default class Project extends CommandFeatures(
       await this.loadProject();
       await windowManager.addToRecentProjects(this); // in case name changed
       return;
-    } else if (relativePath === "config.ori") {
-      console.log("Project config changed, reloading...");
+    } else if (relativePath === "projector.config.ori") {
+      console.log("Projector config changed, reloading...");
       await this.loadConfig();
       // HACK: Force menu update in case accelerators changed
       this._projector.createMenu();
