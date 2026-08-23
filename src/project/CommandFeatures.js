@@ -58,11 +58,13 @@ export default function CommandFeatures(Base) {
         });
       });
 
-      await promise;
-
-      await this.setState({
-        operationInProgress: false,
-      });
+      try {
+        await promise;
+      } finally {
+        await this.setState({
+          operationInProgress: false,
+        });
+      }
     }
   };
 }
