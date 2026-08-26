@@ -56,13 +56,10 @@ The application should let you perform basic editing of typical Origami projects
 - Dark mode
 - Context menus
 - Resizing the 50/50 split of the window panes
-- Reloading project settings if you edit `config.ori` or `package.json` inside the app; you’ll need to close the window and then reopen it to see the changes
+- Efficient behavior if you try to edit `config.ori` or `package.json` inside the app; each edit will cause Projector to reload the project, which is slow
 - In-app File Explorer
 - LSP integration for inline errors and other language integration features
 - Selectable views (YAML, JSON, SVG diagram, etc.)
-- Reloading JavaScript modules (other than ones directly loaded by Origami, just like `ori serve watch` does)
-- JavaScript module isolation. All modules for all project windows are loaded in a single Node application space; if one project loads JavaScript that manipulates global state, that might interfere with the running of a project in a different window.
-- Build, serve, or deploy a site
 - Help
 
 # Projects
@@ -170,11 +167,42 @@ The menu bar shows a stock Edit menu with the usual commands: Cut, Copy, Paste, 
 
 The Back/Forward buttons generally emulate standard browser behavior with a back/forward stack.
 
+### Commands menu
+
+You can define a custom Commands menu to perform operations on your site.
+
+Create a `projector.config.ori` file at your project's top level to define custom menu items. If this file is present and defines menu items, Projector's application menu bar will include an additional Commands menu.
+
+Inside the `projector.config.ori` file, create a property called `commands` whose value is an array of objects describing menu items:
+
+```js
+{
+  commands: [
+    {
+      label: "Test"
+      accelerator: "CmdOrCtrl+T"
+      click: () => `The time is ${ new Date().toTimeString() }`
+    }
+    {
+      label: "Publish"
+      accelerator: "Shift+CmdOrCtrl+U"
+      click: publish.ori
+    }
+  ]
+}
+```
+
+The structure of the `commands` array matches that of a menu in an [Electron application menu](https://www.electronjs.org/docs/latest/tutorial/application-menu). This includes the ability to define [keyboard shortcuts](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts).
+
+The `click` property of a menu item is an Origami expression that should return a function. When you select that command from the Commands menu, Projector invokes that function.
+
 ### Options menu
 
 These reflect various Monaco editor preferences:
 
--**Auto-Close Brackets**. If checked, typing an opening bracket (`([{`) automatically types the corresponding closing bracket. Default: checked. -**Indentation** submenu. The first group of items lets you choose between 2 (default), 4, or 8 spaces of indentation. The second group lets you choose between indenting with spaces (true) or tabs. -**Show Line Numbers**. If checked, line numbers are shown. Default is unchecked.
+- **Auto-Close Brackets**. If checked, typing any opening bracket `([{` automatically types the corresponding closing bracket. Default: checked.
+- **Indentation** submenu. The first group of items lets you choose between 2 (default), 4, or 8 spaces of indentation. The second group lets you choose between indenting with spaces (true) or tabs.
+- **Show Line Numbers**. If checked, line numbers are shown. Default is unchecked.
 
 ### Window menu
 
