@@ -25,6 +25,7 @@
   },
   "scripts": {
     "build": "electron-builder --mac",
+    "build:fast": "electron-builder --mac --dir -c.mac.identity=null",
     "copy-monaco": "mkdir -p src/renderer/monaco && cp -R node_modules/monaco-editor/min* src/renderer/monaco",
     "gen-globals": "ori Tree.json Tree.keys package:@weborigami/language/jsGlobals > src/renderer/tokenizer/globals.json",
     "headless-test": "node scripts/headlessTest.js",
