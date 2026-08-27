@@ -184,6 +184,10 @@ Inside the `projector.config.ori` file, create a property called `commands` whos
       click: () => `The time is ${ new Date().toTimeString() }`
     }
     {
+      label: "Download Data"
+      click: download.js
+    }
+    {
       label: "Publish"
       accelerator: "Shift+CmdOrCtrl+U"
       click: publish.ori
@@ -194,7 +198,7 @@ Inside the `projector.config.ori` file, create a property called `commands` whos
 
 The structure of the `commands` array matches that of a menu in an [Electron application menu](https://www.electronjs.org/docs/latest/tutorial/application-menu). This includes the ability to define [keyboard shortcuts](https://www.electronjs.org/docs/latest/tutorial/keyboard-shortcuts).
 
-The `click` property of a menu item is an Origami expression that should return a function. When you select that command from the Commands menu, Projector invokes that function.
+The `click` property of a menu item is an expression in the [Origami dialect of JavaScript](https://weborigami.org/language). The expression could be an inline function, or it could be a reference to an Origami file or JavaScript file that exports a function. When you select a command from the Commands menu, Projector invokes the corresponding function.
 
 ### Options menu
 
