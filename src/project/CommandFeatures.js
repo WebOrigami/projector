@@ -1,12 +1,6 @@
 import { spawn } from "child_process";
 import { dialog } from "electron";
-
-// const evaluatorPath = new URL("evaluateExpression.js", import.meta.url)
-//   .pathname;
-const oriPath = new URL(
-  "../../node_modules/@weborigami/origami/src/cli/cli.js",
-  import.meta.url,
-).pathname;
+import { pathToFileURL } from "url";
 
 export default function CommandFeatures(Base) {
   return class extends Base {
@@ -32,6 +26,11 @@ export default function CommandFeatures(Base) {
       }
 
       let operationOutput = null;
+
+      const oriPath = new URL(
+        "./node_modules/@weborigami/origami/src/cli/cli.js",
+        pathToFileURL(this._rootPath + "/"),
+      ).pathname;
 
       const expression = `projector.config.ori/commands[${index}].click()`;
       const promise = new Promise((resolve, reject) => {
