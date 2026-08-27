@@ -1,3 +1,6 @@
+// Keep this line separated so that this file is imported first; see that file
+import "./consoleLogging.js";
+
 import { app, BrowserWindow, dialog, ipcMain } from "electron";
 import { appendFile } from "node:fs/promises";
 import { join } from "node:path";
