@@ -44,16 +44,23 @@ export function createMenuTemplate(state, isFileOpen) {
   // Do we have an open project?
   const isProjectOpen = state.openProjects.length > 0;
 
-  let commandsMenu;
+  let commandsMenu = null;
   if (isProjectOpen) {
     const activeProjectPath = state.openProjects.at(-1);
     const activeProject = windowManager.getProject(activeProjectPath);
     if (activeProject) {
       commandsMenu = createCommandsMenu(activeProject);
     }
-  } else {
-    commandsMenu = null;
   }
+  // A top-level menu item built with an empty `submenu` array at module-load
+  // time crashes Electron 43.2.0, so always include a placeholder when there
+  // are no real commands.
+  commandsMenu ??= [
+    {
+      label: "No Commands",
+      enabled: false,
+    },
+  ];
 
   return [
     {
@@ -195,7 +202,6 @@ export function createMenuTemplate(state, isFileOpen) {
     },
     {
       label: "Commands",
-      visible: commandsMenu?.length > 0,
       submenu: commandsMenu,
     },
     {
