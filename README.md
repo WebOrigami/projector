@@ -171,6 +171,8 @@ The Back/Forward buttons generally emulate standard browser behavior with a back
 
 You can define a custom Commands menu to perform operations on your site.
 
+[Video demo](https://www.youtube.com/watch?v=t9JivXTDzuU)
+
 Create a `projector.config.ori` file at your project's top level to define custom menu items. If this file is present and defines menu items, Projector's application menu bar will include an additional Commands menu.
 
 Inside the `projector.config.ori` file, create a property called `commands` whose value is an array of objects describing menu items:
