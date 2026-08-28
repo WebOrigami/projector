@@ -322,3 +322,7 @@ Some important pieces:
 ## Dependency notes
 
 - The @weborigami/origami package has a dependency on "sharp", which has an optional dependency on "@emnapi/runtime". There are known issues using sharp in Electron; it appears that npm doesn't always install the @emnapi/runtime package, which causes electron-builder to fail. The package.json contains several workarounds for this, including explicitly installing @emnapi/runtime and sharp; setting `asar` options to unpack these packages; and using the `npmRebuild` and `buildDependenciesFromSource` options. It would be nice to find a cleaner solution in the future.
+
+## Contributing
+
+See the [Contributing](https://github.com/WebOrigami/origami/blob/main/Contributing.md) page on the main Web Origami project repository about contributing to the project.
