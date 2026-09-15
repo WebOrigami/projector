@@ -1,7 +1,7 @@
 {
   "name": "origami-projector",
   "productName": "Origami Projector",
-  "version": "0.7.1",
+  "version": "0.7.3",
   "description": "Origami project editor",
   "author": "weborigami.org",
   "license": "MIT",
@@ -16,12 +16,12 @@
   },
   "dependencies": {
     "@emnapi/runtime": "1.11.3",
-    "@weborigami/origami": "0.7.1",
+    "@weborigami/origami": "0.7.3",
     "monaco-editor": "0.56.0",
-    "sharp": "0.35.3"
+    "sharp": "0.35.4"
   },
   "optionalDependencies": {
-    "@img/sharp-wasm32": "0.35.3"
+    "@img/sharp-wasm32": "0.35.4"
   },
   "scripts": {
     "build": "electron-builder --mac",
